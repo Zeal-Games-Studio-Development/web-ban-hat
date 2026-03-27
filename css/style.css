@@ -1617,3 +1617,11 @@ p { margin-bottom: 1rem; color: var(--text-light); }
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
 }
+
+
+/* Added Background Images for Banners */
+.hero-bg, .page-header-bg { background-image: url('../generated_images/nuts_banner_organic_1774604062133.png'); background-size: cover; background-position: center; }
+.agent-banner { background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../generated_images/farm_origin_nuts_banner_1774604442139.png'); background-size: cover; background-position: center; }
+.hero { position: relative; }
+.hero::before { content: ''; position: absolute; inset: 0; background-image: url('../generated_images/homepage_hero_organic_1774604808875.png'); background-size: cover; background-position: center; opacity: 0.2; pointer-events: none; z-index: 0; }
+
