@@ -1,0 +1,131 @@
+@import url('style.css');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
+
+/* CSS Variables Override for Rustic Craft */
+:root {
+  --primary: #9B59B6; /* Deep earthy purple/brown isn't right, let's use Terracotta */
+  --primary: #BC6C25; 
+  --primary-dark: #8B4513;
+  --bg-color: #FDFBF7; /* Paper/Parchment */
+  --surface: #FFFFFF;
+  --text: #3E2723;
+  --text-light: #5D4037;
+}
+
+/* Base changes */
+body {
+  background: var(--bg-color);
+  color: var(--text);
+  font-family: 'Lora', serif;
+}
+
+h1, h2, h3, h4, .logo span {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Craft Header */
+.header {
+  background: #FDFBF7 !important;
+  border-bottom: 1px dashed #D7CCC8;
+  box-shadow: 0 4px 10px rgba(139, 69, 19, 0.03) !important;
+}
+
+.logo span {
+  color: var(--primary-dark) !important;
+  font-size: 1.5rem;
+}
+
+/* Rustic Cards */
+.card, .benefit-card, .process-step, .testimonial-card {
+  background: #fff !important;
+  border: 1px solid #EFEBE9 !important;
+  border-radius: 16px 16px 4px 4px !important; /* Arch-like subtle effect */
+  box-shadow: 0 10px 30px rgba(93, 64, 55, 0.06) !important;
+  transition: all 0.4s ease !important;
+}
+
+.card:hover, .benefit-card:hover, .process-step:hover, .testimonial-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: 0 15px 40px rgba(93, 64, 55, 0.1) !important;
+  border-color: #D7CCC8 !important;
+}
+
+/* Buttons */
+.btn {
+  border-radius: 30px !important;
+  background: transparent !important;
+  border: 1px solid var(--primary) !important;
+  color: var(--primary) !important;
+  font-family: 'Lora', serif;
+  font-weight: 500 !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary {
+  background: var(--primary) !important;
+  color: #fff !important;
+}
+
+.btn:hover {
+  background: var(--primary-dark) !important;
+  color: #fff !important;
+  border-color: var(--primary-dark) !important;
+}
+
+/* Hero Section Updates */
+.hero {
+  border-radius: 20px;
+  background: #F5EBE0;
+}
+
+.hero-bg, .hero::before {
+  opacity: 0.15 !important;
+  mix-blend-mode: multiply;
+}
+
+.hero h1 {
+  color: var(--primary-dark);
+}
+
+.hero-image-wrapper {
+  background: #E3D5CA;
+  border: 8px solid #FDFBF7;
+  border-radius: 50% 50% 0 0; /* Window/Arch shape */
+  padding: 10px;
+  box-shadow: 0 20px 40px rgba(93, 64, 55, 0.1);
+}
+
+.hero-image-wrapper img {
+  border-radius: 50% 50% 0 0 !important;
+}
+
+.hero-float {
+  background: #fff !important;
+  border: 1px dashed #D7CCC8;
+  color: var(--text);
+  border-radius: 50px;
+  font-family: 'Lora', serif;
+}
+
+/* Tags and Badges */
+.card-badge, .hero-badge {
+  background: #E3D5CA !important;
+  color: var(--text) !important;
+  border: none !important;
+  border-radius: 20px !important;
+  font-style: italic;
+}
+
+.card-tags .card-tag {
+  background: #FDFBF7 !important;
+  border: 1px solid #EFEBE9;
+  color: var(--text-light);
+}
+
+/* Footer */
+.footer {
+  background: #3E2723 !important;
+  color: #D7CCC8 !important;
+}
+.footer h4, .footer a { color: #FDFBF7 !important; }
+.footer a:hover { color: var(--primary) !important; }

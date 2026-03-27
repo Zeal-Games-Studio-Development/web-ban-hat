@@ -362,3 +362,98 @@ function getThemeSwitcherHTML() {
   });
   return options;
 }
+
+/* =============================================
+   GLOBAL FLOATING STYLE SWITCHER (ADVANCED)
+   ============================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  initAdvancedThemeSwitcher();
+});
+
+function initAdvancedThemeSwitcher() {
+  const currentAdvancedStyle = localStorage.getItem('nut-advanced-style') || 'organic';
+  applyAdvancedStyle(currentAdvancedStyle);
+
+  // Inject the floating menu HTML if not present
+  if (!document.querySelector('.advanced-style-switcher')) {
+    const switcherHTML = `
+      <style>
+        .advanced-style-switcher {
+          position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+          background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+          padding: 8px 12px; border-radius: 99px; display: flex; gap: 8px;
+          box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1);
+          z-index: 9999;
+        }
+        .adv-btn {
+          background: transparent; border: none; color: rgba(255,255,255,0.7);
+          padding: 10px 16px; border-radius: 99px; font-weight: 600; font-size: 14px;
+          cursor: pointer; display: flex; align-items: center; gap: 8px; transition: 0.3s;
+        }
+        .adv-btn:hover { color: #fff; background: rgba(255,255,255,0.1); }
+        .adv-btn.active { background: #fff; color: #0f172a; box-shadow: 0 4px 12px rgba(255,255,255,0.2); }
+        .adv-btn.active i { color: #0ea5e9; }
+        @media (max-width: 768px) {
+           .advanced-style-switcher { width: 90%; overflow-x: auto; justify-content: flex-start; padding: 6px; }
+           .adv-btn { white-space: nowrap; font-size: 13px; padding: 8px 12px; }
+        }
+      </style>
+      <div class="advanced-style-switcher" id="global-theme-switcher">
+        <button class="adv-btn ${currentAdvancedStyle === 'organic' ? 'active' : ''}" data-astyle="organic"><i class="fa-solid fa-leaf"></i> Organic</button>
+        <button class="adv-btn ${currentAdvancedStyle === 'glass' ? 'active' : ''}" data-astyle="glass"><i class="fa-regular fa-clone"></i> Glass</button>
+        <button class="adv-btn ${currentAdvancedStyle === 'bold' ? 'active' : ''}" data-astyle="bold"><i class="fa-solid fa-bolt"></i> Bold</button>
+        <button class="adv-btn ${currentAdvancedStyle === 'minimal' ? 'active' : ''}" data-astyle="minimal"><i class="fa-solid fa-store"></i> E-commerce Minimal</button>
+        <button class="adv-btn ${currentAdvancedStyle === 'craft' ? 'active' : ''}" data-astyle="craft"><i class="fa-solid fa-basket-shopping"></i> Rustic Craft</button>
+      </div>
+    `;
+    document.body.insertAdjacentHTML('beforeend', switcherHTML);
+  }
+
+  // Bind events
+  document.querySelectorAll('.adv-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const styleName = btn.getAttribute('data-astyle');
+      document.querySelectorAll('.adv-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyAdvancedStyle(styleName);
+    });
+  });
+}
+
+function applyAdvancedStyle(styleName) {
+  localStorage.setItem('nut-advanced-style', styleName);
+  
+  // Remove existing dynamic styles if any
+  const existingDynamic = document.getElementById('dynamic-advanced-style');
+  if (existingDynamic) {
+    existingDynamic.remove();
+  }
+
+  // Inject the specific CSS file
+  if (styleName === 'glass') {
+    const link = document.createElement('link');
+    link.id = 'dynamic-advanced-style';
+    link.rel = 'stylesheet';
+    link.href = 'css/style_glass.css';
+    document.head.appendChild(link);
+  } else if (styleName === 'bold') {
+    const link = document.createElement('link');
+    link.id = 'dynamic-advanced-style';
+    link.rel = 'stylesheet';
+    link.href = 'css/style_bold.css';
+    document.head.appendChild(link);
+  } else if (styleName === 'minimal') {
+    const link = document.createElement('link');
+    link.id = 'dynamic-advanced-style';
+    link.rel = 'stylesheet';
+    link.href = 'css/style_minimal.css';
+    document.head.appendChild(link);
+  } else if (styleName === 'craft') {
+    const link = document.createElement('link');
+    link.id = 'dynamic-advanced-style';
+    link.rel = 'stylesheet';
+    link.href = 'css/style_craft.css';
+    document.head.appendChild(link);
+  }
+}
